@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Avatar, Badge, Bar, Card, Donut, Kpi, Vazio } from '@/components/ui';
+import { Avatar, Badge, Bar, Card, Kpi, Vazio } from '@/components/ui';
+import { Funil3D } from '@/components/Funil3D';
 import { pool } from '@/lib/db';
 import { brl, brlCurto, dataBR, saudacao } from '@/lib/fmt';
 import { sessaoAtual } from '@/lib/session';
@@ -64,9 +65,8 @@ export default async function Dashboard() {
           </ul>
         </Card>
 
-        <Card title="Distribuição" subtitle="Leads por etapa">
-          <Donut centro={abertas + fechados} sub="leads no total"
-            fatias={ETAPAS.map(([k, rotulo, cor]) => ({ rotulo, valor: qtd(k), cor }))} />
+        <Card title="Funil 3D" subtitle="Da entrada até o ganho">
+          <Funil3D camadas={ETAPAS.filter(([k]) => k !== 'perdido').map(([k, rotulo, cor]) => ({ rotulo, cor, qtd: qtd(k), nota: brlCurto(total(k)) }))} />
         </Card>
       </div>
 
