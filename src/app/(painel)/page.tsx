@@ -1,3 +1,3 @@
 import { redirect } from 'next/navigation';
 
-export default function Inicio() { redirect('/crm'); }
+export default function Inicio() { redirect('/dashboard'); }

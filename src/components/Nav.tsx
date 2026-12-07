@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Activity, Users } from 'lucide-react';
+import { Activity, LayoutDashboard, Users } from 'lucide-react';
 import { cn } from './ui';
 
 export const ITENS = [
+  { href: '/dashboard', rotulo: 'Dashboard', Icone: LayoutDashboard },
   { href: '/crm', rotulo: 'CRM', Icone: Users },
   { href: '/auditoria', rotulo: 'Auditoria', Icone: Activity },
 ] as const;
